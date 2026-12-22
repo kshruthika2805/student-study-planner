@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Student Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✦</span><div><strong>StudyFlow</strong><small>Student Study Planner</small></div></div>
+    <div class="today" id="todayLabel"></div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Make today count<span>.</span></h1>
+      <p class="sub">Plan smarter, stay on track, and see your progress grow.</p></div>
+      <div class="welcome-art">📚</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-icon purple">📅</span><div><small>Study sessions</small><strong id="sessionCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">⏰</span><div><small>Upcoming exams</small><strong id="examCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Tasks completed</small><strong id="completedCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">↗</span><div><small>Completion rate</small><strong id="completionRate">0%</strong></div></article>
+    </section>
+
+    <nav class="tabs" aria-label="Planner sections">
+      <button class="tab active" data-tab="schedule">Daily schedule</button>
+      <button class="tab" data-tab="exams">Exam reminders</button>
+      <button class="tab" data-tab="assignments">Assignments</button>
+      <button class="tab" data-tab="progress">Progress report</button>
+    </nav>
+
+    <section class="panel active" id="schedule">
+      <div class="section-head"><div><h2>Daily study schedule</h2><p>Organise your learning sessions.</p></div><button class="primary" id="addSessionBtn">＋ Add session</button></div>
+      <div class="date-line"><label for="scheduleDate">Choose date</label><input type="date" id="scheduleDate"></div>
+      <div id="sessionList" class="item-list"></div>
+      <p class="empty" id="sessionEmpty">No study sessions for this day. Add one to get started.</p>
+    </section>
+
+    <section class="panel" id="exams">
+      <div class="section-head"><div><h2>Exam reminders</h2><p>Keep important exam dates in sight.</p></div><button class="primary" id="addExamBtn">＋ Add exam</button></div>
+      <div id="examList" class="item-list"></div>
+      <p class="empty" id="examEmpty">No exams added yet.</p>
+    </section>
+
+    <section class="panel" id="assignments">
+      <div class="section-head"><div><h2>Assignment tracker</h2><p>Track deadlines and mark work as complete.</p></div><button class="primary" id="addTaskBtn">＋ Add assignment</button></div>
+      <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="pending">Pending</button><button class="filter" data-filter="done">Completed</button></div>
+      <div id="taskList" class="item-list"></div>
+      <p class="empty" id="taskEmpty">No assignments yet. Add your first task.</p>
+    </section>
+
+    <section class="panel" id="progress">
+      <div class="section-head"><div><h2>Your progress</h2><p>A quick overview of your study habits.</p></div></div>
+      <div class="progress-card"><div class="progress-top"><div><small>Assignment completion</small><h3 id="progressPercent">0%</h3></div><span class="progress-emoji">🎯</span></div><div class="progress-track"><div id="progressBar"></div></div><p id="progressSummary">Complete assignments to build your progress report.</p></div>
+      <div class="report-grid"><article><small>Total study sessions</small><strong id="reportSessions">0</strong></article><article><small>Exams scheduled</small><strong id="reportExams">0</strong></article><article><small>Assignments completed</small><strong id="reportDone">0</strong></article><article><small>Assignments pending</small><strong id="reportPending">0</strong></article></div>
+      <button class="secondary" id="exportBtn">Download progress report (.csv)</button>
+    </section>
+  </main>
+
+  <footer>StudyFlow · Your goals, one session at a time.</footer>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <div class="dialog-head"><h2 id="dialogTitle">Add item</h2><button type="button" class="close" id="closeDialog">×</button></div>
+      <div id="formFields"></div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button type="submit" class="primary">Save</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
